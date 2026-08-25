@@ -1,10 +1,7 @@
-# this file should run a riddle guessing game
+# this file should run a riddle guessing game and update the database accordingly
+# TODO: finish the game 
 
 from helpers import *
+from random import shuffle
 
-all_trivias = get_all_riddles()   
-
-for trivia in all_trivias:
-    print(f"--Trivia #{trivia['id']}")
-
-
+all_riddles = get_all_riddles()
