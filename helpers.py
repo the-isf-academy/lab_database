@@ -1,53 +1,73 @@
-# this file has helper functions 
-# each function connects to the database and runs sql commands
+# this file has helper functions
+# each function connects to the database
+# and runs sql commands
 
 import sqlite3
 
 def get_all_riddles():
-    conn = sqlite3.connect('database.db') # connect to database
-    conn.row_factory = sqlite3.Row  #converts row to dictionary object
+    db_connection = sqlite3.connect("database.db")
+    db_cursor = db_connection.cursor()
 
-    # get all Questions from database
-    all_riddles = conn.execute(
+    all_riddles = db_cursor.execute(
         """
         SELECT *
         FROM riddles
-        """).fetchall()  
-    
-    conn.close()
+        """
+    ).fetchall()
+
+    db_connection.close()
 
     return all_riddles
 
-def increment_riddle_column(column, id):
-    conn = sqlite3.connect('database.db') # connect to database
-    conn.row_factory = sqlite3.Row  #converts row to dictionary object
 
-    conn.execute(
-        f"""UPDATE riddles 
-        SET {column} = {column} + 1 
-        WHERE id = ?""",(id,)
-    )
+def get_one_riddle(riddle_id):
+    db_connection = sqlite3.connect("database.db")
+    db_cursor = db_connection.cursor()
 
-    conn.commit()
-    conn.close()
+    one_riddle = db_cursor.execute("SELECT * FROM riddles where id = ?", (riddle_id,)).fetchone()
 
-# TODO: write get_random_riddles(num)  
+    db_connection.close()
+
+    return one_riddle
 
 
-if __name__=="__main__":
+def search(column_name, value):
+    db_connection = sqlite3.connect("database.db")
+    db_cursor = db_connection.cursor()
+    
+    one_riddle = db_cursor.execute(f"SELECT * FROM riddles where {column_name} = ?", (value,)).fetchall()
+
+    db_connection.close()
+
+    return one_riddle
+
+
+def increment_riddle_column(riddle_id, column_name): 
+    db_connection = sqlite3.connect("database.db")
+    db_cursor = db_connection.cursor()
+
+    db_cursor.execute(f"UPDATE riddles set {column_name} = {column_name} + 1  where id = ? ", (riddle_id ,))
+
+    db_connection.commit()
+    db_connection.close()
+
+
+def get_random_riddles(num):
+    return
+
+
+if __name__ == "__main__":
     # -- run python helpers.py to test your helper functions
-    # use comments to test section by section 
+    # use comments to test section by section
+
+    increment_riddle_column(1, 'total_guesses')
+
+    # print(search('difficulty','hard'))
+
+    print(get_one_riddle(1)) 
 
     # gets all Riddles from db and prints each ID and question
-    all_riddles = get_all_riddles()
-    for riddle in all_riddles:
-        print(riddle['id'], riddle['question'])
-
-    # increments the total_guesses for Riddle #3 (experiment with changing the number)
-    increment_riddle_column('total_guesses', 3)
-
-
-    # TODO: test get_random_riddles(num) function 
-
-
-    
+    # all_riddles = get_all_riddles()
+    # print(all_riddles)
+    # for riddle in all_riddles:
+    #     print(riddle["id"], riddle["question"])

@@ -3,9 +3,4 @@
 
 from helpers import *
 
-all_trivias = get_all_riddles()   
-
-for trivia in all_trivias:
-    print(f"--Trivia #{trivia['id']}")
-
-
+all_riddles = get_all_riddles()   
