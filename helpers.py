@@ -4,7 +4,7 @@ import sqlite3
 
 def get_all_riddles():
     """Queries database and returns all riddles"""
-    
+
     db_connection = sqlite3.connect("database.db")
     db_cursor = db_connection.cursor()
 
@@ -17,8 +17,13 @@ def get_all_riddles():
 
 if __name__ == "__main__":
     # run python helpers.py to test your helper functions
-    # use comments to test section by section
 
-    # gets all Riddles from db and prints each ID and question
+    # gets all Riddles from db
     all_riddles = get_all_riddles()
     print(all_riddles)
+
+    print()
+
+    # prints each Riddle's ID and question, one by one
+    for riddle in all_riddles:
+        print(riddle[0], riddle[1])
