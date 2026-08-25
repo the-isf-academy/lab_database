@@ -2,5 +2,6 @@
 # TODO: finish the game 
 
 from helpers import *
+from random import shuffle
 
-all_riddles = get_all_riddles()   
+all_riddles = get_all_riddles()
