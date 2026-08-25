@@ -3,6 +3,8 @@
 import sqlite3
 
 def get_all_riddles():
+    """Queries database and returns all riddles"""
+    
     db_connection = sqlite3.connect("database.db")
     db_cursor = db_connection.cursor()
 
